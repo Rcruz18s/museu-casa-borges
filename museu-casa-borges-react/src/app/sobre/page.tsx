@@ -39,11 +39,11 @@ import AboutContent from '@/components/sobre/AboutContent'
 // AIDEV-NOTE: Subcomponente isolado para leitura de searchParams
 function TabsView() {
   const searchParams = useSearchParams()
-  const [activeTab, setActiveTab] = useState('historia')
+  const [activeTab, setActiveTab] = useState('conteudo')
 
   useEffect(() => {
     const tabParam = searchParams.get('tab')
-    if (tabParam && ['historia', 'conteudo', 'missao', 'acervo', 'equipe', 'premios'].includes(tabParam)) {
+    if (tabParam && ['conteudo', 'equipe'].includes(tabParam)) {
       setActiveTab(tabParam)
     }
   }, [searchParams])
@@ -55,7 +55,7 @@ function TabsView() {
       transition={{ duration: 0.6, delay: 0.2 }}
     >
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6">
+        <TabsList className="grid w-full max-w-md grid-cols-2 mb-6">
           <TabsTrigger value="conteudo">Conteúdo Histórico</TabsTrigger>
           <TabsTrigger value="equipe">Equipe</TabsTrigger>
         </TabsList>
@@ -195,6 +195,31 @@ function TabsView() {
                     </CardContent>
                   </Card>
                 </motion.div>
+                {/* AIDEV-NOTE: Rafael Cruz - Desenvolvedor */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.55 }}
+                >
+                  <Card className="text-center hover:shadow-lg transition-shadow duration-300 h-full">
+                    <CardContent className="pt-6">
+                      <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden shadow-md border-2 border-[var(--museu-red)]/20">
+                        <Image
+                          src="/equipe/rafael-cruz.jpg"
+                          alt="Rafael Cruz - Desenvolvedor"
+                          width={96}
+                          height={96}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <h3 className="font-semibold text-lg text-[var(--museu-black)]">Rafael Cruz</h3>
+                      <p className="text-sm font-medium text-[var(--museu-red)] mb-2">Desenvolvedor</p>
+                      <p className="text-xs text-gray-600">
+                        Desenvolvimento web, arquitetura de interface e experiência digital do museu
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               </div>
             </CardContent>
           </Card>
@@ -294,73 +319,56 @@ function TabsView() {
 }
 
 export default function SobrePage() {
-
   return (
-    <Suspense fallback={<div />}> 
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-amber-50 to-orange-50">
-      {/* AIDEV-NOTE: Hero section com imagem de fundo e informações principais */}
-      <section className="relative h-96 overflow-hidden">
-        <Image
-          src="/images/fundo2.jpg"
-          alt="Sobre o Museu Casa de Jorge Luis Borges"
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center text-white"
-          >
-            <h1 className="text-5xl font-bold mb-4">Sobre o Museu</h1>
-            <div className="flex flex-wrap justify-center gap-2 mt-6">
-              <Badge className="bg-amber-600 hover:bg-amber-700">Fundado em 1999</Badge>
-              <Badge className="bg-blue-600 hover:bg-blue-700">25 Anos de História</Badge>
-              <Badge className="bg-emerald-600 hover:bg-emerald-700">Patrimônio Cultural</Badge>
-            </div>
-          </motion.div>
+    <Suspense fallback={<div />}>
+      <div className="min-h-screen bg-[#F7F5F2]">
+        <section className="bg-[var(--museu-black)] text-white border-b border-white/10">
+          <div className="container mx-auto px-4 py-12 sm:py-16">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[var(--museu-red)] mb-2">
+              Museu Casa Borges · Institucional
+            </span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+              Sobre o Museu
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
+              Conheça a trajetória institucional, a base legal (Lei Municipal nº 1.533/2018) e a equipe dedicada à memória e cultura de Barra do Bugres.
+            </p>
+          </div>
+        </section>
+
+        <div className="container mx-auto px-4 py-10 sm:py-12">
+          <Suspense fallback={<div />}>
+            <TabsView />
+          </Suspense>
+
+          <div className="mt-12">
+            <Card className="bg-white border border-gray-200 shadow-sm">
+              <CardContent className="pt-8 pb-8 text-center">
+                <h2 className="text-2xl font-bold text-[var(--museu-black)] mb-3">
+                  Visite o Museu Casa Borges
+                </h2>
+                <p className="text-[var(--museu-gray)] mb-6 max-w-2xl mx-auto text-sm sm:text-base">
+                  Rua Voluntários da Pátria, nº 80, São Sebastião — Barra do Bugres/MT. Atendimento de terça a sexta-feira, das 9h às 17h.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button asChild size="lg" className="bg-[var(--museu-red)] hover:bg-red-700 text-white">
+                    <a href="/contato">
+                      <MapPin className="h-4 w-4 mr-2" />
+                      Como Chegar
+                    </a>
+                  </Button>
+                  <Button asChild size="lg" variant="outline" className="border-gray-300 hover:border-[var(--museu-red)] hover:text-[var(--museu-red)]">
+                    <a href="/eventos">
+                      <Clock className="h-4 w-4 mr-2" />
+                      Agenda Cultural
+                    </a>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
-      </section>
-
-      <div className="container mx-auto px-4 py-12">
-        {/* AIDEV-NOTE: Conteúdo principal organizado em tabs sob Suspense */}
-        <Suspense fallback={<div />}>
-          <TabsView />
-        </Suspense>
-
-        {/* AIDEV-NOTE: Call to action */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 text-center"
-        >
-          <Card className="bg-gradient-to-r from-amber-50 to-orange-50">
-            <CardContent className="pt-8 pb-8">
-              <h2 className="text-2xl font-bold mb-4">Visite-nos</h2>
-              <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Venha conhecer pessoalmente este espaço único dedicado à memória de Jorge Luis Borges. 
-                Uma experiência inesquecível para amantes da literatura.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-amber-600 hover:bg-amber-700">
-                  <MapPin className="h-4 w-4 mr-2" />
-                  Como Chegar
-                </Button>
-                <Button size="lg" variant="outline">
-                  <Clock className="h-4 w-4 mr-2" />
-                  Horários de Funcionamento
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
       </div>
-    </div>
     </Suspense>
   )
 }

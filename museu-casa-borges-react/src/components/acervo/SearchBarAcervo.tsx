@@ -1,7 +1,7 @@
 "use client"
 
-import { SearchOutlined } from "@ant-design/icons"
-import { Button, Card, Col, Input, Row, Select, Typography } from "antd"
+import { Search } from "lucide-react"
+import { Button, Input, Select } from "antd"
 
 export type AcervoFilterValues = {
   keyword: string
@@ -35,35 +35,40 @@ export default function SearchBarAcervo({
   ]
 
   return (
-    <Card variant="borderless" className="shadow-sm" styles={{ body: { padding: 20 } }}>
-      <Row gutter={[16, 16]}>
-        <Col xs={24} md={8}>
-          <Typography.Text className="mb-1 block text-slate-600">
+    <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+        <div className="md:col-span-5">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500">
             Palavra-chave
-          </Typography.Text>
+          </label>
           <Input
+            size="large"
             placeholder="Ex.: Barra do Bugres, artesanato, fotos"
             value={values.keyword}
             onChange={(e) => onChange({ keyword: e.target.value })}
             allowClear
           />
-        </Col>
+        </div>
 
-        <Col xs={24} md={8}>
-          <Typography.Text className="mb-1 block text-slate-600">
-            Tipo de material
-          </Typography.Text>
+        <div className="md:col-span-3">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Coleção
+          </label>
           <Select
+            size="large"
             className="w-full"
             value={values.material}
             onChange={(value) => onChange({ material: value })}
             options={materialOptions}
           />
-        </Col>
+        </div>
 
-        <Col xs={24} md={8}>
-          <Typography.Text className="mb-1 block text-slate-600">Período</Typography.Text>
+        <div className="md:col-span-2">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Período
+          </label>
           <Select
+            size="large"
             className="w-full"
             value={values.period}
             onChange={(value) =>
@@ -71,14 +76,20 @@ export default function SearchBarAcervo({
             }
             options={periodOptions}
           />
-        </Col>
-      </Row>
+        </div>
 
-      <div className="mt-4 flex justify-end">
-        <Button type="primary" icon={<SearchOutlined />} onClick={onSearch}>
-          Pesquisar
-        </Button>
+        <div className="md:col-span-2">
+          <Button
+            type="primary"
+            size="large"
+            className="w-full !bg-[var(--museu-red)] hover:!bg-red-700 !border-none !font-semibold flex items-center justify-center gap-2"
+            onClick={onSearch}
+          >
+            <Search className="w-4 h-4" />
+            <span>Filtrar</span>
+          </Button>
+        </div>
       </div>
-    </Card>
+    </div>
   )
 }
