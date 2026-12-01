@@ -6,9 +6,10 @@ import { Metadata } from 'next'
  * para resolver o erro de build do Next.js
  */
 export const metadata: Metadata = {
-  title: 'Sobre o Museu | Museu Casa Jorge Luis Borges',
-  description: 'Conheça a história e missão do Museu Casa Jorge Luis Borges, dedicado à preservação do legado do grande escritor argentino.',
-  keywords: 'museu, Jorge Luis Borges, literatura, cultura, preservação, memória, Argentina',
+  title: 'Sobre o Museu | Museu Casa Borges',
+  description:
+    'Conheça a história, a base legal (Lei Municipal nº 1.533/2018) e a equipe do Museu Casa Borges em Barra do Bugres/MT.',
+  keywords: 'museu casa borges, barra do bugres, mato grosso, cultura, preservação, memória, equipe',
 }
 
 interface SobreLayoutProps {
