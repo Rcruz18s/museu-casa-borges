@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { withBasePath } from "@/lib/utils"
 import type {
   AdminAuthErrorDTO,
   AdminAuthResponseDTO,
@@ -39,7 +40,7 @@ export function AdminLoginForm({ title, description }: Props) {
       setFieldErrors(initialFieldErrors)
 
       try {
-        const response = await fetch("/api/admin/auth/login", {
+        const response = await fetch(withBasePath("/api/admin/auth/login"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

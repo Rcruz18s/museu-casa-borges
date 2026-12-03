@@ -4,6 +4,7 @@ import { useCallback, useState } from "react"
 import { useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
+import { withBasePath } from "@/lib/utils"
 
 export function AdminLogoutButton() {
   const router = useRouter()
@@ -13,7 +14,7 @@ export function AdminLogoutButton() {
     setPending(true)
 
     try {
-      await fetch("/api/admin/auth/logout", {
+      await fetch(withBasePath("/api/admin/auth/logout"), {
         method: "POST",
       })
       router.replace("/admin/login")
