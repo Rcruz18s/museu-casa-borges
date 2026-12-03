@@ -42,7 +42,7 @@ const BIBLIOTECA_DIVISOES: DivisionConfig[] = [
     numero: '03',
     titulo: 'Teses e dissertações',
     descricao:
-      'Pesquisas de mestrado e doutorado sobre povos indígenas, territórios quilombolas, poaieiros e história local.',
+      'Pesquisas de pós-graduação relacionadas ao patrimônio cultural de Barra do Bugres e região.',
     emptyMessage: 'Nenhuma tese ou dissertação encontrada',
     icon: ScrollText,
   },

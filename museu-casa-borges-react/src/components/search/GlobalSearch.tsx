@@ -82,7 +82,7 @@ const searchData: SearchResult[] = [
   {
     id: '7',
     title: 'Biblioteca — Teses e dissertações',
-    description: 'Pesquisas de mestrado e doutorado sobre poaieiros e comunidades quilombolas.',
+    description: 'Pesquisas de pós-graduação relacionadas ao patrimônio cultural de Barra do Bugres e região.',
     url: '/biblioteca?categoria=pesquisas',
     category: 'artigo',
     relevance: 0.85

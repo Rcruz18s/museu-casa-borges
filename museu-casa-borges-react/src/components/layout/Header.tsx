@@ -50,7 +50,7 @@ const BIBLIOTECA_ITEMS: NavSubItem[] = [
   },
   {
     title: 'Teses e dissertações',
-    description: 'Pesquisas de pós-graduação sobre Barra do Bugres e região',
+    description: 'Pesquisas de pós-graduação relacionadas ao patrimônio cultural de Barra do Bugres e região',
     href: '/biblioteca?categoria=pesquisas',
   },
   {

@@ -81,7 +81,7 @@ const BIBLIOTECA_DIVISOES = [
   },
   {
     title: 'Teses e dissertações',
-    subtitle: 'Pesquisas de pós-graduação',
+    subtitle: 'Pesquisas de pós-graduação relacionadas ao patrimônio cultural de Barra do Bugres e região',
     href: '/biblioteca?categoria=pesquisas',
     icon: ScrollText,
   },
