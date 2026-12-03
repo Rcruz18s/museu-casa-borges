@@ -74,9 +74,10 @@ export async function middleware(req: NextRequest) {
   }
 
   const baseUrl = req.nextUrl.origin
+  const basePath = req.nextUrl.basePath || ""
   const referrer = req.headers.get("referer") ?? undefined
 
-  fetch(`${baseUrl}/api/analytics/pageview`, {
+  fetch(`${baseUrl}${basePath}/api/analytics/pageview`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ path: pathname, sessionId, referrer }),
@@ -87,6 +88,7 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   matcher: [
+    "/",
     "/((?!_next/static|_next/image|favicon.ico).*)",
   ],
 }
