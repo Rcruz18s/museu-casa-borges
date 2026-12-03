@@ -3,6 +3,7 @@
 import { useMemo, useCallback } from 'react';
 import { useBibliotecaData } from './useBibliotecaData';
 import type { BibliotecaCategory, BibliotecaData } from './useBibliotecaData';
+import { withBasePath } from '@/lib/utils';
 
 // Tipos específicos para PDFs
 export type PDFItem = BibliotecaData & {
@@ -72,7 +73,7 @@ export function usePDFData(): PDFDataHookReturn {
   const pdfData = useMemo(() => {
     return bibliotecaData.data.map((item): PDFItem => {
       // AIDEV: Garantir que a URL esteja devidamente codificada para lidar com espaços e acentos
-      const encodedUrl = encodeURI(item.arquivo);
+      const encodedUrl = withBasePath(encodeURI(item.arquivo));
       return {
         ...item,
         pdfUrl: encodedUrl, // Caminho da Public/ com encoding seguro

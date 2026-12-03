@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 interface MuseumLogoProps {
@@ -12,7 +13,7 @@ interface MuseumLogoProps {
 
 /**
  * Renders the official architectural facade logo from public/LOGO MUSEU CASA BORGES.svg
- * preserving its exact 1915:855 aspect ratio without cropping into a circle.
+ * preserving its exact 1915:855 aspect ratio via next/image so custom basePath loaders apply.
  */
 export function MuseumLogo({
   variant = 'on-dark',
@@ -24,12 +25,12 @@ export function MuseumLogo({
 
   return (
     <span className={cn('inline-flex items-center gap-3 select-none', className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src="/LOGO%20MUSEU%20CASA%20BORGES.svg"
         alt="Fachada do Museu Casa Borges"
         width={1915}
         height={855}
+        priority
         className={cn(
           'h-9 w-auto shrink-0 object-contain transition-transform duration-200',
           isDarkSurface ? 'brightness-0 invert' : '',

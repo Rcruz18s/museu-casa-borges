@@ -14,6 +14,7 @@ import {
   type PesquisaData
 } from '@/lib/file-utils';
 import { mapDocumentoPublicDtoToItem } from '@/lib/biblioteca-map-public';
+import { withBasePath } from '@/lib/utils';
 import type { AdminBibliotecaDocumentoDTO } from '@/features/admin/biblioteca/dto/admin-biblioteca.dto';
 
 export type BibliotecaCategory = 'publicacoes' | 'artigos' | 'tcc' | 'pesquisas';
@@ -53,7 +54,7 @@ export function useBibliotecaData({
     async function loadFromApi() {
       setIsLoading(true);
       try {
-        const res = await fetch('/api/biblioteca/documentos', { cache: 'no-store' });
+        const res = await fetch(withBasePath('/api/biblioteca/documentos'), { cache: 'no-store' });
         if (!res.ok) {
           throw new Error('Falha ao carregar documentos');
         }

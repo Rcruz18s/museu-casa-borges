@@ -28,6 +28,7 @@ import {
   Handshake
 } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import AboutContent from '@/components/sobre/AboutContent'
 
 /**
@@ -352,16 +353,16 @@ export default function SobrePage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Button asChild size="lg" className="bg-[var(--museu-red)] hover:bg-red-700 text-white">
-                    <a href="/contato">
+                    <Link href="/contato">
                       <MapPin className="h-4 w-4 mr-2" />
                       Como Chegar
-                    </a>
+                    </Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="border-gray-300 hover:border-[var(--museu-red)] hover:text-[var(--museu-red)]">
-                    <a href="/eventos">
+                    <Link href="/eventos">
                       <Clock className="h-4 w-4 mr-2" />
                       Agenda Cultural
-                    </a>
+                    </Link>
                   </Button>
                 </div>
               </CardContent>
