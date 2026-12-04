@@ -45,11 +45,11 @@ const EXPOSICOES = [
             { src: '/exposicoes/artistas/Luis.jpeg', alt: 'Luis Carlos Moura', caption: 'Luis Carlos Moura Publicado em 20 de Dezembro, 2021', href: '/exposicoes/virtuais/artistas/luis' },
             { src: '/exposicoes/artistas/Francisco.jpg', alt: 'Francisco de Assis', caption: 'Francisco de Assis Publicado em 25 de Novembro, 2021', href: '/exposicoes/virtuais/artistas/francisco' },
             { src: '/exposicoes/artistas/Claudyo.jpg', alt: 'Claudyo Casares', caption: 'Claudyo Casares Publicado em 05 de Novembro, 2021', href: '/exposicoes/virtuais/artistas/claudyo' },
-            { src: '/exposicoes/artistas/Carlos.jpeg', alt: 'Carlos Valeriano', caption: 'Carlos Valeriano Publicado em 27 de Outubro, 2021', href: '/exposicoes/virtuais/artistas/carlos' },
-            { src: '/exposicoes/artistas/Luisb.jpeg', alt: 'Luis Borges', caption: 'Luis Borges Publicado em 06 de Outubro, 2021', href: '/exposicoes/virtuais/artistas/luisb' },
-            { src: '/exposicoes/artistas/Maninho.jpeg', alt: 'Maninho', caption: 'Maninho Publicado em 29 de Setembro, 2021', href: '/exposicoes/virtuais/artistas/maninho' },
-            { src: '/exposicoes/artistas/Judite.jpeg', alt: 'Judite Guimarães', caption: 'Judite Guimarães Publicado em 22 de Setembro, 2021', href: '/exposicoes/virtuais/artistas/judite' },
-            { src: '/exposicoes/artistas/Joao.jpg', alt: 'João Vicente', caption: 'João Vicente Publicado em 15 de Setembro, 2021', href: '/exposicoes/virtuais/artistas/joao' },
+            { src: '/exposicoes/artistas/Carlos.jpg', alt: 'Carlos Valeriano', caption: 'Carlos Valeriano Publicado em 27 de Outubro, 2021', href: '/exposicoes/virtuais/artistas/carlos' },
+            { src: '/exposicoes/artistas/LuisB.jpg', alt: 'Luis Borges', caption: 'Luis Borges Publicado em 06 de Outubro, 2021', href: '/exposicoes/virtuais/artistas/luisb' },
+            { src: '/exposicoes/artistas/Maninho.jpg', alt: 'Maninho', caption: 'Maninho Publicado em 29 de Setembro, 2021', href: '/exposicoes/virtuais/artistas/maninho' },
+            { src: '/exposicoes/artistas/Judite.jpg', alt: 'Judite Guimarães', caption: 'Judite Guimarães Publicado em 22 de Setembro, 2021', href: '/exposicoes/virtuais/artistas/judite' },
+            { src: '/exposicoes/artistas/Joao.jpeg', alt: 'João Vicente', caption: 'João Vicente Publicado em 15 de Setembro, 2021', href: '/exposicoes/virtuais/artistas/joao' },
           ]
         }
       },

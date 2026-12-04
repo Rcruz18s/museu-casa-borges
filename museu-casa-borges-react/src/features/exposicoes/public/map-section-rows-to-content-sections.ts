@@ -10,6 +10,22 @@ export type SecaoPublicRow = {
   dados: Json
 }
 
+const LEGACY_EXPOSICAO_IMAGE_MAP: Record<string, string> = {
+  "/exposicoes/artistas/Carlos.jpeg": "/exposicoes/artistas/Carlos.jpg",
+  "/exposicoes/artistas/Luisb.jpeg": "/exposicoes/artistas/LuisB.jpg",
+  "/exposicoes/artistas/Maninho.jpeg": "/exposicoes/artistas/Maninho.jpg",
+  "/exposicoes/artistas/Judite.jpeg": "/exposicoes/artistas/Judite.jpg",
+  "/exposicoes/artistas/Joao.jpg": "/exposicoes/artistas/Joao.jpeg",
+  "/exposicoes/artistas/Claudyo/foto1.jpeg": "/exposicoes/artistas/Claudyo/foto1.jpg",
+  "/exposicoes/barra-do-bugres/cartaz17.jpg": "/exposicoes/virtuais/cartaz171.jpg",
+  "/exposicoes/mulheres/foto1.png": "/exposicoes/virtuais/foto1.png",
+  "/exposicoes/quilombos/foto22.jpg": "/exposicoes/virtuais/foto22.jpg",
+}
+
+function resolveMediaSrc(src: string): string {
+  return LEGACY_EXPOSICAO_IMAGE_MAP[src] ?? src
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
@@ -30,7 +46,7 @@ function parseImageDados(dados: Json): {
     return { src: "", alt: "" }
   }
   return {
-    src: typeof dados.src === "string" ? dados.src : "",
+    src: resolveMediaSrc(typeof dados.src === "string" ? dados.src : ""),
     alt: typeof dados.alt === "string" ? dados.alt : "",
     caption: typeof dados.caption === "string" ? dados.caption : undefined,
     href: typeof dados.href === "string" ? dados.href : undefined,
@@ -51,7 +67,7 @@ function parseGridItems(dados: Json): Array<{
   return raw.map((item) => {
     const o = isRecord(item) ? item : {}
     return {
-      src: typeof o.src === "string" ? o.src : "",
+      src: resolveMediaSrc(typeof o.src === "string" ? o.src : ""),
       alt: typeof o.alt === "string" ? o.alt : "",
       caption: typeof o.caption === "string" ? o.caption : undefined,
       href: typeof o.href === "string" ? o.href : undefined,
